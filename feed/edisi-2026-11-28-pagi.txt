@@ -1,0 +1,53 @@
+ONCHAIN WIRE - Morning Edition, 28 Nov 2026
+Pipeline edition for @xdropseeker, produced to the Berita X standard
+(major stories only, every core fact verified against >= 2 trusted sources).
+This edition is the feed bundled into Onchain Wire for G2 (feed/feed.json).
+
+1. [International] EU leaders end summit without deal on 45 billion euro Ukraine loan
+   European Union leaders closed an extraordinary summit without agreement on
+   the bloc's next long-term budget or a separate 45 billion euro loan for
+   Ukraine. The financing package stays unresolved as disagreements over
+   national red lines persist, leaving Kyiv's funding gap open heading into
+   winter.
+   Source: Associated Press, Open Chronicle - 27 Nov 2026
+
+2. [War / Middle East] Houthi drones hit Saudi Ras Tanura oil terminal as ship burns in Hormuz
+   Ansarallah (Houthi) drones reportedly destroyed two oil storage tanks at
+   Saudi Aramco's Ras Tanura export terminal, the world's largest, while a
+   commercial vessel burned in the Strait of Hormuz minutes earlier under
+   unclear circumstances. The twin incidents push the Gulf closer to a direct
+   energy-security confrontation and raise concerns over international energy
+   supplies.
+   Source: Hamer Intelligence, WarMonit, Open Chronicle - 27 Nov 2026
+
+3. [War / Middle East] Drone strike kills two Italian technicians at Kuwaiti military site, Iran denies role
+   Two Italian technicians working for Rheinmetall on an air defense system
+   were killed in a drone attack on a Kuwaiti military site. The strike was
+   attributed to Iran-linked forces, a claim Tehran denies. The attack raises
+   the risk of a wider regional escalation involving European personnel.
+   Source: One Turn, CNN via WarMonit - 27 Nov 2026
+
+4. [War / Ukraine] Ukraine strikes Russian plants as Moscow pounds the power grid
+   Ukraine launched long-range drone attacks on Russia's Efremov synthetic
+   rubber plant in Tula Oblast and on targets around St Petersburg and
+   Leningrad region, reportedly damaging an electrical substation and a
+   drone-storage warehouse. Russia answered with large drone barrages against
+   Zaporizhzhia and Kryvyi Rih, hitting an industrial plant, Dnieper bridges
+   and a hydroelectric plant, and sharpening Ukraine's winter energy crisis.
+   Source: Hamer Intelligence, One Turn - 27 Nov 2026
+
+5. [Crypto] Bitcoin whipsaws under 59,000 dollars on 6.8 billion dollar options expiry
+   Bitcoin ran a 3,000 dollar round trip on Black Friday, climbing to 62,100
+   dollars before sinking below 59,000 dollars after roughly 6.8 billion
+   dollars of BTC options expired on Deribit. About 228 million dollars was
+   liquidated in one hour. Cash-settled options do not mean 6.8 billion
+   dollars of coins were sold, but thin holiday liquidity amplified the move.
+   Source: Bitcoin Street Journal, CoinTelegraph via TradingView - 27 Nov 2026
+
+6. [Crypto] US spot Bitcoin ETFs post record 5.39 billion dollars of November outflows
+   US spot Bitcoin ETFs recorded a record 5.39 billion dollars in net outflows
+   for November through November 25, extending a seven-day redemption streak.
+   BlackRock's IBIT accounted for about 4.50 billion dollars of the total.
+   Bitcoin held near 60,500 dollars despite the institutional selling, while
+   market sentiment stayed in Extreme Fear at 12.
+   Source: Big5 Capital (Farside Investors data), TalkMarkets - 27 Nov 2026
