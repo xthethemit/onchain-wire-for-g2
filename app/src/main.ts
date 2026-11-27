@@ -115,9 +115,11 @@ async function showDigest(first = false) {
   });
   const page = { containerTotalNum: 2, listObject: [list], textObject: [header] };
   if (first) {
-    await bridge.createStartUpPageContainer(new CreateStartUpPageContainer(page));
+    const result = await bridge.createStartUpPageContainer(new CreateStartUpPageContainer(page));
+    console.log(`OW: createStartUpPageContainer result=${result}`);
   } else {
-    await bridge.rebuildPageContainer(new RebuildPageContainer(page));
+    const ok = await bridge.rebuildPageContainer(new RebuildPageContainer(page));
+    console.log(`OW: rebuildPageContainer digest ok=${ok}`);
   }
   console.log(`OW: screen=digest stories=${feed.stories.length}`);
 }
@@ -214,6 +216,18 @@ async function checkPairingOrSend() {
   await showSend();
 }
 
+// Advance one step in the send flow (story -> send -> confirm/send).
+// Debounced: one physical tap can surface as both a text event and a
+// sys event in the simulator.
+let lastAdvanceAt = 0;
+async function advance() {
+  const nowMs = Date.now();
+  if (nowMs - lastAdvanceAt < 700) return;
+  lastAdvanceAt = nowMs;
+  if (screen === 'story') await showSend();
+  else if (screen === 'send') await checkPairingOrSend();
+}
+
 async function goBack() {
   if (screen === 'story') {
     await showDigest();
@@ -242,7 +256,12 @@ async function main() {
         const idx = event.listEvent.currentSelectItemIndex ?? 0;
         const type = event.listEvent.eventType;
         console.log(`OW: event list type=${type} index=${idx}`);
-        if (type === OsEventTypeList.CLICK_EVENT && screen === 'digest') {
+        // The simulator delivers a selection as a listEvent without an
+        // eventType; on hardware it arrives as CLICK_EVENT. Scroll events
+        // carry SCROLL_TOP / SCROLL_BOTTOM and are ignored here.
+        const isSelect =
+          type === OsEventTypeList.CLICK_EVENT || type === undefined || type === null;
+        if (isSelect && screen === 'digest') {
           const story = feed.stories[idx];
           if (story) await showStory(story);
         }
@@ -252,15 +271,22 @@ async function main() {
         const type = event.textEvent.eventType;
         console.log(`OW: event text type=${type} screen=${screen}`);
         if (type === OsEventTypeList.CLICK_EVENT) {
-          if (screen === 'story') await showSend();
-          else if (screen === 'send') await checkPairingOrSend();
+          await advance();
         } else if (type === OsEventTypeList.DOUBLE_CLICK_EVENT) {
           await goBack();
         }
         return;
       }
       if (event.sysEvent) {
-        console.log(`OW: event sys type=${event.sysEvent.eventType}`);
+        const type = event.sysEvent.eventType;
+        console.log(`OW: event sys type=${type} screen=${screen}`);
+        // Simulator dialect: a plain tap on a text screen arrives as a
+        // sys event with NO eventType; a double-tap arrives as type 3.
+        if (type === OsEventTypeList.DOUBLE_CLICK_EVENT) {
+          await goBack();
+        } else if (type === OsEventTypeList.CLICK_EVENT || type === undefined || type === null) {
+          await advance();
+        }
       }
     } catch (err) {
       console.error('OW: event handler error', err);
