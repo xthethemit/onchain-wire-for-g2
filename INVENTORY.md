@@ -28,3 +28,27 @@ seluruh ~/workspace dan mesin ini.
 4. CLI Even Hub + simulator instalasi lama — HILANG (diinstal ulang dari npm resmi).
 5. Binding pairing lama (chat @xthethemit <-> backend) — HILANG bersama backend; pairing
    diulang pada uji live sesudah token pulih.
+
+## Hasil bangun ulang — 28 Nov 2026
+- App + backend + bot dibangun ulang penuh mengikuti spesifikasi di atas.
+- Uji logika bot: 22/22 lulus (backend/test.js) — menyamai angka asli.
+- Uji simulator (API otomasi resmi + tangkapan layar X): 11/11 lulus,
+  termasuk render digest data asli, tap terbaca sebagai event, navigasi
+  digest -> story -> send (kode pairing terbit) -> back -> back.
+  Bukti: docs/simulator/01..04 PNG. Catatan: endpoint /api/screenshot/glasses
+  mengembalikan frame hijau polos di lingkungan Xvfb ini (quirk readback);
+  jendela simulator sendiri terverifikasi menggambar dengan benar lewat
+  tangkapan layar X (ffmpeg x11grab) — skrip smoke test memakai jalur itu.
+- Cacat pemotongan Telegram DIPERBAIKI: formatStoryMessage memakai judul +
+  ringkasan penuh (terverifikasi tes 16-18); halaman story kacamata juga
+  memuat teks penuh (464-590 byte < batas 999 byte, tanpa pemotongan).
+- Paket onchain-wire-for-g2.ehpk terbangun (evenhub pack, SDK 0.0.16).
+- Repo git lokal rapi, 2 commit. README + REUSE.md lengkap.
+- TERSISA (penghalang): token bot @onchainwirebot — uji live pairing + kirim
+  story ke @xthethemit hanya bisa jalan sesudah token dipulihkan imam via
+  BotFather (/mybots -> @onchainwirebot -> API Token, +-2 menit), lalu
+  taruh di backend/.bot-token (mode 600). Sesudah itu: nyalakan backend,
+  minta kode pairing dari layar send, /pair dari @xthethemit, kirim story,
+  verifikasi message_id di GET /api/log.
+- Belum dikerjakan (tahap berikutnya sesuai brief): registrasi DoraHacks,
+  video demo <=3 menit, submit (target 29 Nov 20:00 WIB).
